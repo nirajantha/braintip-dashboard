@@ -1,73 +1,108 @@
-# React + TypeScript + Vite
+# Braintip Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Braintip is a modern admin dashboard built with **React**, **Redux**, **TypeScript**, **Tailwind CSS**, and **Ant Design**. It provides real-time product insights, category management, and sales analytics. This dashboard demonstrates a clean UI, dynamic sidebar, and data visualization using charts.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Table of Contents
 
-## React Compiler
+- [Demo](#demo)
+- [Features](#features)
+- [Technologies](#technologies)
+- [Environment Variables](#environment-variables)
+- [Installation](#installation)
+- [Usage](#usage)
+- [Possible Improvements](#possible-improvements)
+- [License](#license)
+- [Author](#author)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## Demo
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+![Dashboard Screenshot](./src/assets/screenshots/dashboard.png)
+![Product page Screenshot](./src/assets/screenshots/product.png)
+![Product details Screenshot](./src/assets/screenshots/productDetails.png)
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Features
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- Dynamic **Sidebar** with multiple categories (Menu, General)
+- **Dashboard cards** showing:
+  - Total Products
+  - Highest Rated Products
+  - Most Sold Products
+  - Category Count
+- **Top products and alerts** for low-stock/high-rated items
+- **Weekly Sales Chart** for visual analytics
+- **Redux-powered** state management
+- Product data fetched from API
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+---
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Technologies
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- **React** – Frontend library
+- **Redux** – State management
+- **TypeScript** – Type safety
+- **Tailwind CSS** – Utility-first styling
+- **Ant Design** – UI components
+- **React Router v6** – Routing
+- **Vite** – Project bundler
+- **Axios / Fetch API** – API requests
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+---
+
+## Environment Variables
+
+The project uses **Vite environment variables**. Create a `.env` file in the project root:
+
+## Installation
+
+Clone the repository:
+git clone https://github.com/nirajantha/braintip-dashboard.git
+
+Navigate to the project folder:
+cd braintip-dashboard
+
+Install dependencies:
+[![Node.js](https://img.shields.io/badge/Node-20.19.0-green)](https://nodejs.org/)
+npm install
+
+Create a .env file in the root:
+VITE_API_URL=https://dummyjson.com
+
+Start the development server:
+npm run dev
+
+## usage
+
+Use the Sidebar to navigate between Dashboard and other sections.
+Click on cards to see detailed product listings or charts.
+Top products and alerts show items that need attention.
+Weekly sales chart visualizes product performance over time.
+
+## Possible Improvements
+
+Here are some areas where this project can be enhanced:
+
+Responsiveness
+Optimize the dashboard for smaller screens:
+Collapse sidebar into icons on mobile.
+Make cards stack vertically instead of horizontally.
+Adjust chart sizes dynamically.
+Virtualization for large data
+
+If the product list grows large, implement virtualization (e.g., using react-window or react-virtualized) to improve performance and reduce DOM rendering time.
+Better state management
+Use Redux Toolkit and createAsyncThunk for cleaner async actions.
+Dark mode / theme toggle
+Add a toggle to switch between light and dark themes.
+Unit & integration tests
+Use Jest and React Testing Library to ensure components work as expected.
+
+## Author
+
+Er. Nirajan Thapa
+GitHub: https://github.com/nirajantha
+LinkedIn: https://www.linkedin.com/in/er-nirajan-thapa-319b9624a/
+Email: nnirajanthapaa@gmail.com
